@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Formulaire étudiant')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <h2 class="page-title mb-4">
+                <span th:if="${edition}">Modifier l'étudiant</span>
+                <span th:unless="${edition}">Nouvel étudiant</span>
+            </h2>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <!-- th:object lie le formulaire au DTO ; th:field génère name/id/value -->
+                    <form th:action="@{/etudiants/save}" th:object="${etudiant}" method="post">
+                        <input type="hidden" name="edition" th:value="${edition}"/>
+                        <input type="hidden" th:field="*{id}"/>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Matricule</label>
+                                <input type="text" class="form-control" th:field="*{matricule}" required/>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Filière</label>
+                                <input type="text" class="form-control" th:field="*{filiere}" placeholder="Ex : Génie Logiciel"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Nom</label>
+                                <input type="text" class="form-control" th:field="*{nom}" required/>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Prénom</label>
+                                <input type="text" class="form-control" th:field="*{prenom}" required/>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" th:field="*{email}" placeholder="exemple@isi.sn"/>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">Enregistrer</button>
+                            <a th:href="@{/etudiants}" class="btn btn-outline-secondary">Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Liste des étudiants')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="container my-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="page-title">Liste des étudiants</h2>
+        <a th:href="@{/etudiants/new}" class="btn btn-primary">+ Nouvel étudiant</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                <tr>
+                    <th>Matricule</th><th>Nom</th><th>Prénom</th><th>Email</th><th>Filière</th><th class="text-end">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(etudiants)}">
+                    <td colspan="6" class="text-center text-muted py-4">Aucun étudiant enregistré.</td>
+                </tr>
+                <tr th:each="e : ${etudiants}">
+                    <td><code th:text="${e.matricule}">M</code></td>
+                    <td th:text="${e.nom}">Nom</td>
+                    <td th:text="${e.prenom}">Prénom</td>
+                    <td th:text="${e.email}">email</td>
+                    <td><span class="badge bg-info text-dark" th:text="${e.filiere}">Filière</span></td>
+                    <td class="text-end">
+                        <a th:href="@{/etudiants/edit/{id}(id=${e.id})}" class="btn btn-sm btn-outline-warning">Modifier</a>
+                        <a th:href="@{/etudiants/delete/{id}(id=${e.id})}" class="btn btn-sm btn-outline-danger"
+                           th:onclick="|return confirm('Supprimer ${e.prenom} ${e.nom} ?');|">Supprimer</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

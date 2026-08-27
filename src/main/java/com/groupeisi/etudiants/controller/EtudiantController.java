@@ -7,13 +7,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-/**
- * Contrôleur Spring MVC : CRUD des étudiants (vues JSP + JSTL).
- */
 @Controller
 @RequestMapping("/etudiants")
 public class EtudiantController {
-
     @Autowired
     private EtudiantService etudiantService;
 

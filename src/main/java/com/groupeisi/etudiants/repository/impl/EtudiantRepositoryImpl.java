@@ -9,14 +9,9 @@ import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import java.util.List;
 
-/**
- * Implémentation JPA/Hibernate de la couche DAO.
- * Utilise un {@link EntityManager} pour persister réellement en base PostgreSQL.
- */
 @Repository
 @Transactional
 public class EtudiantRepositoryImpl implements EtudiantRepository {
-
     @PersistenceContext
     private EntityManager em;
 

@@ -15,7 +15,7 @@
 
             <div class="card shadow-sm">
                 <div class="card-body">
-                    <!-- th:object lie le formulaire au DTO ; th:field génère name/id/value -->
+
                     <form th:action="@{/etudiants/save}" th:object="${etudiant}" method="post">
                         <input type="hidden" name="edition" th:value="${edition}"/>
                         <input type="hidden" th:field="*{id}"/>

@@ -3,13 +3,9 @@ package com.groupeisi.etudiants.entity;
 import javax.persistence.*;
 import java.io.Serializable;
 
-/**
- * Entité JPA représentant un étudiant, persistée dans la table {@code etudiants}.
- */
 @Entity
 @Table(name = "etudiants")
 public class Etudiant implements Serializable {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

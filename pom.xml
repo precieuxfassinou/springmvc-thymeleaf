@@ -20,7 +20,7 @@
     </properties>
 
     <dependencies>
-        <!-- Spring MVC + ORM + JDBC + TX -->
+
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-webmvc</artifactId>
@@ -37,21 +37,18 @@
             <version>${spring.version}</version>
         </dependency>
 
-        <!-- JPA / Hibernate -->
         <dependency>
             <groupId>org.hibernate</groupId>
             <artifactId>hibernate-core</artifactId>
             <version>${hibernate.version}</version>
         </dependency>
 
-        <!-- Driver PostgreSQL -->
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <version>${postgresql.version}</version>
         </dependency>
 
-        <!-- Moteur de templates Thymeleaf + intégration Spring 5 -->
         <dependency>
             <groupId>org.thymeleaf</groupId>
             <artifactId>thymeleaf-spring5</artifactId>
@@ -64,14 +61,12 @@
             <scope>provided</scope>
         </dependency>
 
-        <!-- Bootstrap (CSS) -->
         <dependency>
             <groupId>org.webjars</groupId>
             <artifactId>bootstrap</artifactId>
             <version>5.2.0</version>
         </dependency>
 
-        <!-- Log -->
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>

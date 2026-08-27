@@ -8,13 +8,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-/**
- * Implémentation de la couche métier. Délègue au DAO et pourrait porter
- * des règles de gestion supplémentaires (validation, calculs...).
- */
 @Service
 public class EtudiantServiceImpl implements EtudiantService {
-
     @Autowired
     private EtudiantRepository etudiantRepository;
 
